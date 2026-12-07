@@ -1,0 +1,129 @@
+/*
+ * Variant-tabellen: filter, fast overskrift og spesifikasjoner - forslag, 07.12.2026.
+ * Kun for denne utforskningen. Bygger på tokens fra src/styles/index.css, mp-klassene i meny-forslag.css
+ * og ap-klassene i avtalepris-forslag.css (rammen og «A»-merket).
+ * Prefiks vt- (variant-tabell).
+ */
+
+/* Bryterne over demoen: prøv alternativene */
+.vt-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border: var(--bw-1) dashed var(--color-border-default);
+  border-radius: var(--r-lg);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-secondary);
+}
+.vt-try b { color: var(--color-text-primary); }
+
+/* Demo-siden: et utsnitt av produktsiden */
+.vt-page {
+  background: var(--color-bg-surface);
+  border: var(--bw-1) solid var(--color-border-soft);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.vt-top { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.vt-top__img {
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background: var(--color-bg-surface-alt);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-caption);
+}
+.vt-top h3 { margin: 0 0 var(--s-2); font-size: var(--fs-h3); line-height: var(--lh-snug); }
+.vt-top p { margin: 0 0 var(--s-3); color: var(--color-text-secondary); font-size: var(--fs-body-sm); max-width: 60ch; }
+.vt-top a { color: var(--color-text-link); font-size: var(--fs-body-sm); }
+
+/* Alternativ C: nøkkeldata øverst */
+.vt-keys {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-1) var(--s-5);
+  margin: var(--s-3) 0;
+  font-size: var(--fs-body-sm);
+}
+.vt-keys dt { color: var(--color-text-secondary); }
+.vt-keys dd { margin: 0; color: var(--color-text-primary); font-weight: var(--fw-semibold); }
+
+/* Linja over tabellen */
+.vt-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.vt-head h4 { margin: 0; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.vt-jump { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+/* Filterlinja */
+.vt-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--color-bg-surface-alt);
+  border-radius: var(--r-md);
+}
+.vt-filters__search { width: 220px; height: 36px; }
+.vt-filters__group { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.vt-filters__label { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: var(--ls-wider); }
+.vt-filters .select { height: 36px; width: auto; min-width: 140px; }
+.vt-filters .chip { min-height: 32px; }
+.vt-count { margin-left: auto; font-size: var(--fs-body-sm); color: var(--color-text-secondary); display: flex; align-items: center; gap: var(--s-3); white-space: nowrap; }
+.vt-count b { color: var(--color-text-primary); }
+
+/* Tabellen: overskriften står fast øverst når du scroller siden */
+.vt-wrap { position: relative; }
+.vt-page .variant-selector__matrix { width: 100%; }
+.vt-page .variant-selector__matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 1px 0 var(--color-border-default);
+}
+.vt-sort { color: var(--color-text-tertiary); margin-left: var(--s-1); }
+
+.vt-empty { padding: var(--s-6); text-align: center; color: var(--color-text-secondary); font-size: var(--fs-body-sm); }
+.vt-more { display: flex; justify-content: center; padding-top: var(--s-3); }
+
+/* Spesifikasjonene under tabellen */
+.vt-specs { scroll-margin-top: var(--s-6); }
+.vt-specs dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-6); margin: 0; font-size: var(--fs-body-sm); }
+.vt-specs dt { color: var(--color-text-secondary); }
+.vt-specs dd { margin: 0; }
+
+/* Små skisser for alternativene */
+.vt-sketch {
+  background: var(--color-bg-surface);
+  border: var(--bw-1) solid var(--color-border-soft);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  font-size: var(--fs-body-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.vt-sketch__bar { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: var(--fs-caption); padding: var(--s-2) var(--s-3); border-bottom: var(--bw-1) solid var(--color-border-soft); font-weight: var(--fw-semibold); color: var(--mj-blue); }
+.vt-sketch__bar span:first-child { border-bottom: 2px solid var(--mj-blue); padding-bottom: 2px; }
+.vt-sketch__row { height: 10px; border-radius: 3px; background: var(--color-bg-surface-alt); }
+.vt-sketch__note { color: var(--color-text-secondary); font-size: var(--fs-caption); }
+
+@media (max-width: 900px) {
+  .vt-top { grid-template-columns: 1fr; }
+  .vt-count { margin-left: 0; }
+  /* Smal skjerm: tabellen scroller sidelengs i rammen, og da kan ikke overskriften stå fast mot siden */
+  .vt-wrap { overflow-x: auto; }
+  .vt-page .variant-selector__matrix { min-width: 760px; }
+}
+
+/* Det anbefalte alternativet: oransje kant */
+.vt-card--pick { border-left: var(--bw-3) solid var(--mj-orange); }
+
+/* hidden skal skjule også elementer som har display satt over */
+.vt-page [hidden] { display: none !important; }

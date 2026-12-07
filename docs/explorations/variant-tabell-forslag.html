@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variant-tabellen: filter, fast overskrift og spesifikasjoner - forslag - Molde Jarnvare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/styles/index.css">
+  <link rel="stylesheet" href="meny-forslag.css">
+  <link rel="stylesheet" href="avtalepris-forslag.css">
+  <link rel="stylesheet" href="variant-tabell-forslag.css">
+</head>
+<body>
+
+<div class="mp-banner">
+  <span><strong>Utforskning</strong> · Variant-tabellen: filter, fast overskrift og spesifikasjoner · 07.12.2026</span>
+  <span>Fra akseptansetesten</span>
+</div>
+
+<main class="mp-wrap">
+
+  <header class="mp-hero">
+    <p class="mp-eyebrow">Produktside med mange varianter</p>
+    <h1>Hvordan blir lange variantlister lettere å bruke?</h1>
+    <p>Festemidler har ofte 40 til 80 varianter. Da må kunden scrolle langt for å finne riktig dimensjon, overskriften i tabellen forsvinner ut av skjermen, og spesifikasjonene havner langt nede på siden. Her er forslag til alle tre. Demoen under virker: filtrer, scroll og prøv alternativene.</p>
+  </header>
+
+  <section aria-labelledby="funn-h">
+    <h2 class="mp-h2" id="funn-h">Utgangspunkt</h2>
+    <div class="mp-cards">
+      <div class="mp-card mp-card--problem">
+        <h3>Ingen filter</h3>
+        <p>For å finne M10 × 40 må kunden scrolle gjennom alle radene. Tabellen kan sorteres på variant, art.nr, lagerstatus og pris, men ikke filtreres.</p>
+      </div>
+      <div class="mp-card mp-card--problem">
+        <h3>Overskriften forsvinner</h3>
+        <p>Etter noen rader ser kunden ikke lenger hvilken kolonne som er lengde og hvilken som er gjengelengde.</p>
+      </div>
+      <div class="mp-card mp-card--problem">
+        <h3>Spesifikasjonene blir borte</h3>
+        <p>Spesifikasjoner og dokumenter ligger under tabellen. Med 58 rader er de flere skjermhøyder ned, og mange ser dem aldri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Demo ──────────────────────────────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="demo-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">1</div>
+      <div>
+        <h2 id="demo-h">Filter og fast overskrift <span class="mp-badge mp-badge--new">Anbefalt</span></h2>
+        <p>En filterlinje over tabellen, og overskriften står fast øverst når du scroller. Filteret lages av kolonnene tabellen allerede har, så det følger hvert produkt av seg selv. Få verdier (som gjenge) blir knapper, mange verdier (som lengde) blir en nedtrekksliste.</p>
+      </div>
+    </div>
+
+    <div class="vt-try" role="group" aria-label="Prøv alternativene for spesifikasjonene">
+      <b>Prøv for spesifikasjonene:</b>
+      <label class="switch"><input type="checkbox" id="opt-a" checked><span class="switch__track"></span><span>A: knapper over tabellen</span></label>
+      <label class="switch"><input type="checkbox" id="opt-b"><span class="switch__track"></span><span>B: vis 10 rader først</span></label>
+      <label class="switch"><input type="checkbox" id="opt-c"><span class="switch__track"></span><span>C: nøkkeldata øverst</span></label>
+    </div>
+
+    <div class="vt-page">
+      <div class="vt-top">
+        <div class="vt-top__img">Produktbilde</div>
+        <div>
+          <h3>Sekskantskrue DIN 933 8.8 elforsinket</h3>
+          <p>Helgjenget sekskantskrue for bolteforbindelser. Fasthetsklasse 8.8 og elforsinket overflate.</p>
+          <dl class="vt-keys" id="keys" hidden>
+            <dt>Standard</dt><dd>DIN 933</dd>
+            <dt>Fasthetsklasse</dt><dd>8.8</dd>
+            <dt>Overflate</dt><dd>Elforsinket</dd>
+            <dt>Materiale</dt><dd>Stål</dd>
+          </dl>
+          <a href="#vt-table" id="count-link"></a>
+        </div>
+      </div>
+
+      <section id="vt-table" aria-labelledby="vt-title">
+        <div class="vt-head">
+          <h4 id="vt-title">Velg variant og antall</h4>
+          <div class="vt-jump" id="jump">
+            <a class="btn btn--ghost btn--xs" href="#vt-specs">Spesifikasjoner ↓</a>
+            <a class="btn btn--ghost btn--xs" href="#vt-specs">Dokumenter ↓</a>
+          </div>
+        </div>
+
+        <div class="vt-filters" role="search" aria-label="Filtrer varianter">
+          <input class="input vt-filters__search" type="search" id="f-text" placeholder="Søk i varianter eller art.nr" aria-label="Søk i varianter eller art.nr">
+          <div class="vt-filters__group" role="group" aria-labelledby="f-thread-l">
+            <span class="vt-filters__label" id="f-thread-l">Gjenge</span>
+            <span id="f-thread"></span>
+          </div>
+          <div class="vt-filters__group">
+            <label class="vt-filters__label" for="f-length">Lengde</label>
+            <select class="select" id="f-length"></select>
+          </div>
+          <label class="switch"><input type="checkbox" id="f-stock"><span class="switch__track"></span><span>Kun på lager</span></label>
+          <span class="vt-count" aria-live="polite"><span id="count"></span><button class="filter-chips__clear-all" id="reset" type="button" hidden>Nullstill</button></span>
+        </div>
+
+        <div class="vt-wrap">
+          <table class="variant-selector__matrix">
+            <thead><tr>
+              <th scope="col">Variant<span class="vt-sort">↕</span></th>
+              <th scope="col">Gjenge</th><th scope="col">Lengde</th><th scope="col">Stigning</th><th scope="col">Nøkkelvidde</th>
+              <th scope="col">Art.nr<span class="vt-sort">↕</span></th>
+              <th scope="col">Lagerstatus<span class="vt-sort">↕</span></th>
+              <th scope="col" class="is-numeric">Pris/stk eks. mva<span class="vt-sort">↕</span></th>
+              <th scope="col" class="is-numeric">Antall</th>
+              <th scope="col"><span class="sr-only">Legg til</span></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="vt-empty" id="empty" hidden>Ingen varianter passer filteret. <button class="filter-chips__clear-all" type="button" data-reset>Nullstill filteret</button></p>
+          <div class="vt-more" id="more" hidden><button class="btn btn--outline btn--sm" type="button" id="more-btn"></button></div>
+        </div>
+      </section>
+
+      <section class="vt-specs" id="vt-specs" aria-labelledby="vt-specs-h">
+        <div class="tabs">
+          <div class="tabs__list" role="tablist">
+            <button class="tabs__tab is-active" role="tab" aria-selected="true" id="vt-specs-h">Spesifikasjoner</button>
+            <button class="tabs__tab" role="tab" aria-selected="false">Dokumenter</button>
+          </div>
+          <div class="tabs__panel is-active" role="tabpanel">
+            <dl>
+              <dt>Standard (DIN / ISO)</dt><dd>DIN 933</dd>
+              <dt>Fasthetsklasse</dt><dd>8.8</dd>
+              <dt>Gjengetype</dt><dd>Metrisk grovgjenge</dd>
+              <dt>Materiale</dt><dd>Stål</dd>
+              <dt>Overflatebehandling</dt><dd>Elforsinket</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ap-scorecard">
+      <div class="mp-card"><b>Filter</b><p>Søk, en knapp eller liste per kolonne som varierer, og «Kun på lager». «Viser 6 av 58» og «Nullstill» står til høyre. Filteret vises bare når produktet har mer enn 10 varianter.</p></div>
+      <div class="mp-card"><b>Fast overskrift</b><p>Overskriften står fast under toppmenyen mens du scroller i tabellen. Det virker på PC. På mobil scroller tabellen sidelengs i en ramme, og der står ikke overskriften fast, se under.</p></div>
+      <div class="mp-card"><b>Ikke endret</b><p>Sorteringen, «A»-merket, prisene og raden du kom fra (markert) er som i dag.</p></div>
+    </div>
+  </section>
+
+  <!-- ── Spesifikasjonene ─────────────────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="spec-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">2</div>
+      <div>
+        <h2 id="spec-h">Spesifikasjonene: fire alternativer</h2>
+        <p>Alternativene kan kombineres. Vi anbefaler A sammen med filteret, og B i tillegg hvis dere synes tabellen fortsatt blir for lang. A, B og C kan prøves i demoen over.</p>
+      </div>
+    </div>
+    <div class="mp-cards">
+      <div class="mp-card vt-card--pick">
+        <h3>A: knapper over tabellen <span class="mp-badge mp-badge--new">Anbefalt</span></h3>
+        <p>«Spesifikasjoner ↓» og «Dokumenter ↓» til høyre for «Velg variant og antall». Ett klikk hopper ned til fanen. Minst arbeid, og kunden ser at spesifikasjonene finnes.</p>
+      </div>
+      <div class="mp-card">
+        <h3>B: vis 10 rader først</h3>
+        <p>Tabellen viser de 10 første radene og en knapp «Vis alle 58 varianter». Spesifikasjonene kommer rett etter. Når kunden filtrerer, vises alle treff. Ulempe: ett klikk ekstra for den som vil se alt.</p>
+      </div>
+      <div class="mp-card">
+        <h3>C: nøkkeldata øverst</h3>
+        <p>Det som er likt for alle variantene (standard, fasthetsklasse, overflate, materiale) står øverst ved beskrivelsen. Det som varierer står allerede som kolonner i tabellen. Da trenger de fleste ikke spesifikasjonsfanen.</p>
+      </div>
+      <div class="mp-card">
+        <h3>D: fast snarveimeny</h3>
+        <p>En linje med «Varianter · Spesifikasjoner · Dokumenter · Kontakt» som står fast øverst når du scroller. Kjent fra store nettbutikker, men mest arbeid og tar plass fra den faste tabelloverskriften.</p>
+        <div class="vt-sketch" aria-hidden="true">
+          <div class="vt-sketch__bar"><span>Varianter</span><span>Spesifikasjoner</span><span>Dokumenter</span><span>Kontakt</span></div>
+          <div class="vt-sketch__row"></div><div class="vt-sketch__row"></div><div class="vt-sketch__row"></div>
+          <span class="vt-sketch__note">Linja står fast øverst mens du scroller.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mobil ────────────────────────────────────────────────────────── -->
+  <section aria-labelledby="mob-h">
+    <h2 class="mp-h2" id="mob-h">På mobil</h2>
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Filteret</h3>
+        <p>Filterlinja brekker over flere linjer. Med mange kolonner blir den en knapp «Filter (2)» som åpner filtrene i et panel, slik filteret på kategorisidene gjør.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Overskriften</h3>
+        <p>Den innloggede tabellen er bredere enn skjermen og scroller sidelengs i en ramme. Da kan ikke overskriften stå fast mot siden. Valget er å la den scrolle som i dag, eller gi tabellen en fast høyde med egen scroll, som gir scroll i scroll. Vi anbefaler å la den være som i dag på mobil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Avklaringer ──────────────────────────────────────────────────── -->
+  <section aria-labelledby="q-h">
+    <h2 class="mp-h2" id="q-h">Å avklare med Molde Jarnvare</h2>
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Spesifikasjonene</h3>
+        <p>Hvilke av alternativene A til D vil dere ha? Vi anbefaler A, og B i tillegg ved behov.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Hvilke kolonner kan filtreres</h3>
+        <p>Vi foreslår alle kolonnene som varierer mellom variantene. Er det kolonner dere heller vil ha som filter enn som kolonne?</p>
+      </div>
+      <div class="mp-card">
+        <h3>Når vises filteret</h3>
+        <p>Vi foreslår fra 11 varianter og oppover. Under det er tabellen kort nok uten.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Demo-data: DIN 933 8.8 elforsinket. Gjenge, stigning, nøkkelvidde og lengdene som finnes.
+  const threads = [
+    { t: 'M6', p: '1 mm', k: '10 mm', l: [10, 12, 16, 20, 25, 30, 35, 40, 50, 60] },
+    { t: 'M8', p: '1,25 mm', k: '13 mm', l: [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80] },
+    { t: 'M10', p: '1,5 mm', k: '17 mm', l: [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 100] },
+    { t: 'M12', p: '1,75 mm', k: '19 mm', l: [20, 25, 30, 35, 40, 50, 60, 70, 80, 100] },
+    { t: 'M16', p: '2 mm', k: '24 mm', l: [30, 40, 50, 60, 70, 80, 100, 120] },
+    { t: 'M20', p: '2,5 mm', k: '30 mm', l: [40, 50, 60, 80, 100, 120] },
+  ];
+  const kr = (n) => 'kr ' + n.toFixed(2).replace('.', ',');
+  const rows = [];
+  threads.forEach((th, i) => th.l.forEach((len, j) => {
+    const n = rows.length;
+    const stock = (n * 37) % 11 === 0 ? 0 : (n * 53) % 900 + 12;
+    const price = (0.6 + i * i * 0.9) * (1 + len / 40) * 0.9;
+    rows.push({
+      name: `${th.t} × ${len}`, thread: th.t, len, pitch: th.p, key: th.k,
+      sku: String(180300 + i * 100 + j * 3),
+      stock, price: kr(price), agree: (n % 9) === 4,
+    });
+  }));
+
+  const $ = (id) => document.getElementById(id);
+  const cart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h2.5l3 12h11l2.5-8H7"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>';
+  const mark = '<abbr class="ap-mark" title="Avtalepris" aria-label="Avtalepris">A</abbr>';
+  const state = { text: '', threads: new Set(), len: '', stock: false, all: false };
+
+  $('count-link').textContent = `${rows.length} varianter - se pris og lagerstatus per variant i tabellen ↓`;
+
+  // Gjenge: få verdier, så knapper. Lengde: mange verdier, så nedtrekksliste.
+  $('f-thread').innerHTML = threads.map((th) => `<button type="button" class="chip chip--selectable" aria-pressed="false" data-thread="${th.t}">${th.t}</button>`).join(' ');
+  const lengths = [...new Set(rows.map((r) => r.len))].sort((a, b) => a - b);
+  $('f-length').innerHTML = '<option value="">Alle lengder</option>' + lengths.map((l) => `<option value="${l}">${l} mm</option>`).join('');
+
+  function filtered() {
+    const q = state.text.trim().toLowerCase().replace(/\s*[x×]\s*/g, ' × ');
+    return rows.filter((r) =>
+      (!q || r.name.toLowerCase().includes(q) || r.sku.includes(q)) &&
+      (!state.threads.size || state.threads.has(r.thread)) &&
+      (!state.len || String(r.len) === state.len) &&
+      (!state.stock || r.stock > 0));
+  }
+  const isFiltered = () => state.text || state.threads.size || state.len || state.stock;
+
+  function render() {
+    const hits = filtered();
+    const limit = $('opt-b').checked && !state.all && !isFiltered() ? 10 : Infinity;
+    const shown = hits.slice(0, limit);
+    $('rows').innerHTML = shown.map((r) => `
+      <tr>
+        <th scope="row">${r.name}</th>
+        <td>${r.thread}</td><td>${r.len} mm</td><td>${r.pitch}</td><td>${r.key}</td>
+        <td><span class="variant-selector__matrix-sku">${r.sku}</span></td>
+        <td><span class="stock-indicator stock-indicator--${r.stock ? 'in' : 'out'}">${r.stock ? (r.stock > 100 ? '100+' : r.stock) + ' på lager' : 'Ikke på lager'}</span></td>
+        <td class="is-numeric variant-selector__matrix-price">${r.agree ? mark : ''}${r.price}</td>
+        <td class="is-numeric"><div class="variant-selector__matrix-qty"><div class="qty-stepper qty-stepper--compact">
+          <button class="qty-stepper__btn" type="button" aria-label="Reduser antall">−</button>
+          <input class="qty-stepper__input" type="number" value="1" min="0" aria-label="Antall ${r.name}">
+          <button class="qty-stepper__btn" type="button" aria-label="Øk antall">+</button></div></div></td>
+        <td><button class="variant-selector__matrix-add" type="button" aria-label="Legg ${r.name} i kurv">${cart}</button></td>
+      </tr>`).join('');
+    $('empty').hidden = hits.length > 0;
+    $('count').innerHTML = isFiltered() ? `Viser <b>${hits.length}</b> av ${rows.length}` : `${rows.length} varianter`;
+    $('reset').hidden = !isFiltered();
+    $('more').hidden = shown.length >= hits.length;
+    $('more-btn').textContent = `Vis alle ${hits.length} varianter`;
+  }
+
+  function reset() {
+    Object.assign(state, { text: '', len: '', stock: false });
+    state.threads.clear();
+    $('f-text').value = ''; $('f-length').value = ''; $('f-stock').checked = false;
+    document.querySelectorAll('[data-thread]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    render();
+  }
+
+  $('f-text').addEventListener('input', (e) => { state.text = e.target.value; render(); });
+  $('f-length').addEventListener('change', (e) => { state.len = e.target.value; render(); });
+  $('f-stock').addEventListener('change', (e) => { state.stock = e.target.checked; render(); });
+  $('f-thread').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-thread]');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    on ? state.threads.add(b.dataset.thread) : state.threads.delete(b.dataset.thread);
+    render();
+  });
+  $('reset').addEventListener('click', reset);
+  document.querySelector('[data-reset]').addEventListener('click', reset);
+  $('more-btn').addEventListener('click', () => { state.all = true; render(); });
+
+  $('opt-a').addEventListener('change', (e) => { $('jump').hidden = !e.target.checked; });
+  $('opt-b').addEventListener('change', () => { state.all = false; render(); });
+  $('opt-c').addEventListener('change', (e) => { $('keys').hidden = !e.target.checked; });
+
+  render();
+</script>
+</body>
+</html>
