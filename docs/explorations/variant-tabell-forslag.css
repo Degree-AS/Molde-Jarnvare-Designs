@@ -127,3 +127,61 @@
 
 /* hidden skal skjule også elementer som har display satt over */
 .vt-page [hidden] { display: none !important; }
+
+/* Filteret fra kategorisiden: linja over filteret når siden åpnes med et filter */
+.vt-from {
+  margin: 0 0 var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--color-bg-brand-soft);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-primary);
+}
+
+/* Tre steg: kategorisiden → kortet → produktsiden */
+.vt-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: var(--s-4); align-items: stretch; }
+.vt-flow__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  background: var(--color-bg-surface);
+  border: var(--bw-1) solid var(--color-border-soft);
+  border-radius: var(--r-lg);
+  font-size: var(--fs-body-sm);
+}
+.vt-flow__step p { margin: 0; color: var(--color-text-secondary); }
+.vt-flow__n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mj-blue);
+  color: var(--color-text-on-brand);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+.vt-flow__arrow { align-self: center; font-size: var(--fs-h3); color: var(--color-text-tertiary); }
+.vt-flow__chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: auto; }
+.vt-flow__card,
+.vt-flow__note {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: var(--bw-1) solid var(--color-border-soft);
+  border-radius: var(--r-md);
+}
+.vt-flow__note { display: block; background: var(--color-bg-brand-soft); border-color: transparent; }
+.vt-flow__title { font-weight: var(--fw-semibold); }
+@media (max-width: 900px) {
+  .vt-flow { grid-template-columns: 1fr; }
+  .vt-flow__arrow { justify-self: center; transform: rotate(90deg); }
+}

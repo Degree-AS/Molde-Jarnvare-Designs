@@ -157,25 +157,171 @@
   </section>
 
   <!-- ── Produktkort ──────────────────────────────────────────────────── -->
-  <section aria-labelledby="kort-h">
-    <h2 class="mp-h2" id="kort-h">Produktkort i lister og søk: med fra 07.12</h2>
-    <div class="mp-cards">
-      <div class="mp-card">
-        <h3>Avtalepris</h3>
-        <p>«A»-merket og «Avtalepris» under prisen, som på produktsiden.</p>
+  <section class="mp-proposal" aria-labelledby="kort-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">4</div>
+      <div>
+        <h2 id="kort-h">Produktkortene på kategori- og søkesidene <span class="mp-badge mp-badge--new">Med fra 07.12</span></h2>
+        <p>Kortene får samme linje under prisen som produktsiden. Produkter med varianter viser «Fra»-prisen, og linja under følger varianten som gir den prisen, slik «Kampanje»-merket gjør i dag. Ingen linje når det er veiledende pris uten rabatt. Kortene under er innlogget kunde med rabattgruppe, i rutenett og i liste.</p>
       </div>
-      <div class="mp-card vp-card--new">
-        <h3>Veil. pris minus rabatt</h3>
-        <p>«Veil. pris» og rabatten under prisen, som på produktsiden.</p>
+    </div>
+
+    <div class="vp-plp" aria-label="Eksempel: kategorisiden i rutenett">
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Avtalepris</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__sku">4815-160-30</span>
+          <h3 class="product-card__title"><a href="#kort-h">Sekskantskrue DIN 933 8.8 M8 × 20 elforsinket</a></h3>
+          <span class="stock-indicator stock-indicator--in">1000+ på lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price">kr 1,90<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type"><abbr class="ap-mark" title="Avtalepris" aria-hidden="true">A</abbr>Avtalepris</div>
+            <div class="product-card__actions"><button class="btn btn--primary btn--sm btn--full" type="button">Legg i handlekurv</button></div>
+          </div>
+        </article>
       </div>
-      <div class="mp-card">
-        <h3>Kampanjepris</h3>
-        <p>«Veil. pris» overstreket i stedet for «Før», ingen prosent.</p>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Veil. pris minus rabatt</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__sku">6121-180-01</span>
+          <h3 class="product-card__title"><a href="#kort-h">MINARC Evo 180 sveiseaggregat</a></h3>
+          <span class="stock-indicator stock-indicator--in">8 på lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price">kr 10 875,–<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type"><span>Veil. pris kr 14 500,–</span> <span>(25 % rabatt)</span></div>
+            <div class="product-card__actions"><button class="btn btn--primary btn--sm btn--full" type="button">Legg i handlekurv</button></div>
+          </div>
+        </article>
       </div>
-      <div class="mp-card">
-        <h3>Produkter med varianter</h3>
-        <p>Kortet viser «Fra»-prisen, og prisen kan være av ulik type fra variant til variant. Merkingen følger varianten som gir «Fra»-prisen, slik kampanjemerket gjør i dag.</p>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Veiledende pris</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__sku">4870-162-00</span>
+          <h3 class="product-card__title"><a href="#kort-h">Gjengestang M8 × 1000 mm A4 syrefast</a></h3>
+          <span class="stock-indicator stock-indicator--in">64 på lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price">kr 64,00<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type" aria-hidden="true"></div>
+            <div class="product-card__actions"><button class="btn btn--primary btn--sm btn--full" type="button">Legg i handlekurv</button></div>
+          </div>
+        </article>
       </div>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Kampanjepris</span>
+        <article class="product-card">
+          <div class="product-card__media"><div class="product-card__badges vp-plp__badges"><span class="badge badge--error">Kampanje</span></div></div>
+          <span class="product-card__sku">6121-180-01</span>
+          <h3 class="product-card__title"><a href="#kort-h">MINARC Evo 180 sveiseaggregat</a></h3>
+          <span class="stock-indicator stock-indicator--in">8 på lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price">kr 12 490,–<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type">Veil. pris <s>kr 14 500,–</s></div>
+            <div class="product-card__actions"><button class="btn btn--primary btn--sm btn--full" type="button">Legg i handlekurv</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Fra-pris, rabatt</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__variants">58 varianter</span>
+          <h3 class="product-card__title"><a href="#kort-h">Sekskantskrue DIN 933 8.8 elforsinket</a></h3>
+          <span class="stock-indicator stock-indicator--in">På lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price"><span class="product-card__price-from">Fra</span>kr 0,54<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type"><span>Veil. pris fra kr 1,08</span> <span>(50 % rabatt)</span></div>
+            <div class="product-card__actions"><a class="btn btn--outline btn--sm btn--full" href="#kort-h">Velg variant</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Fra-pris, avtalepris</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__variants">24 varianter</span>
+          <h3 class="product-card__title"><a href="#kort-h">Mutter DIN 934 8 elforsinket</a></h3>
+          <span class="stock-indicator stock-indicator--in">På lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price"><span class="product-card__price-from">Fra</span>kr 0,21<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type"><abbr class="ap-mark" title="Avtalepris" aria-hidden="true">A</abbr>Avtalepris</div>
+            <div class="product-card__actions"><a class="btn btn--outline btn--sm btn--full" href="#kort-h">Velg variant</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Fra-pris, kampanje</span>
+        <article class="product-card">
+          <div class="product-card__media"><div class="product-card__badges vp-plp__badges"><span class="badge badge--error">Kampanje</span></div></div>
+          <span class="product-card__variants">7 varianter</span>
+          <h3 class="product-card__title"><a href="#kort-h">Øyebolt DIN 580 C15 galvanisert</a></h3>
+          <span class="stock-indicator stock-indicator--in">På lager</span>
+          <div class="vp-plp__buy">
+            <div class="product-card__price"><span class="product-card__price-from">Fra</span>kr 38,00<span class="product-card__price-suffix">eks. mva</span></div>
+            <div class="vp-plp__type">Veil. pris fra <s>kr 52,00</s></div>
+            <div class="product-card__actions"><a class="btn btn--outline btn--sm btn--full" href="#kort-h">Velg variant</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vp-plp__item">
+        <span class="vp-box__case">Ikke innlogget</span>
+        <article class="product-card">
+          <div class="product-card__media"></div>
+          <span class="product-card__variants">58 varianter</span>
+          <h3 class="product-card__title"><a href="#kort-h">Sekskantskrue DIN 933 8.8 elforsinket</a></h3>
+          <span class="stock-indicator stock-indicator--in">På lager</span>
+          <div class="vp-plp__buy">
+            <p class="vp-plp__login"><a href="#kort-h">Logg inn for å se priser</a></p>
+            <div class="vp-plp__type" aria-hidden="true"></div>
+            <div class="product-card__actions"><a class="btn btn--outline btn--sm btn--full" href="#kort-h">Velg variant</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="ap-caption">Listevisning</p>
+    <div class="vp-plp-list">
+      <article class="product-card product-card--list">
+        <div class="product-card__media"></div>
+        <div class="product-card__main">
+          <span class="product-card__variants">58 varianter</span>
+          <h3 class="product-card__title"><a href="#kort-h">Sekskantskrue DIN 933 8.8 elforsinket</a></h3>
+          <span class="stock-indicator stock-indicator--in">På lager</span>
+        </div>
+        <div class="vp-plp-list__buy">
+          <div class="product-card__price"><span class="product-card__price-from">Fra</span>kr 0,54<span class="product-card__price-suffix">eks. mva</span></div>
+          <div class="vp-plp__type"><span>Veil. pris fra kr 1,08</span> <span>(50 % rabatt)</span></div>
+          <a class="btn btn--outline btn--sm" href="#kort-h">Velg variant</a>
+        </div>
+      </article>
+      <article class="product-card product-card--list">
+        <div class="product-card__media"></div>
+        <div class="product-card__main">
+          <span class="product-card__sku">6121-180-01 <span class="badge badge--error">Kampanje</span></span>
+          <h3 class="product-card__title"><a href="#kort-h">MINARC Evo 180 sveiseaggregat</a></h3>
+          <span class="stock-indicator stock-indicator--in">8 på lager</span>
+        </div>
+        <div class="vp-plp-list__buy">
+          <div class="product-card__price">kr 12 490,–<span class="product-card__price-suffix">eks. mva</span></div>
+          <div class="vp-plp__type">Veil. pris <s>kr 14 500,–</s></div>
+          <button class="btn btn--primary btn--sm" type="button">Legg i handlekurv</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="ap-scorecard">
+      <div class="mp-card"><b>Regler</b><p>Samme ord som på produktsiden. «Veil. pris» overstreket i stedet for «Før» på kampanjer, uten prosent. Rabatt som avrundes til 0 % gir ingen linje. «Fra» står også i «Veil. pris fra» når kortet viser en fra-pris.</p></div>
+      <div class="mp-card"><b>Prisene på linje</b><p>Linja under prisen har alltid plass, også når den er tom. Da står prisene og knappene på samme høyde i en rad med kort. Ikke innlogget ser ingen linje, bare «Logg inn for å se priser».</p></div>
+      <div class="mp-card"><b>Fart og estimat</b><p>Vaclav 07.12: kategorisidene blir ikke tregere. Kortene får allerede veiledende pris, rabatten og avtalepris i det samme priskallet, de vises bare ikke ennå. Estimatet på 6 timer holder, kortene inkludert.</p></div>
     </div>
   </section>
 
@@ -209,6 +355,10 @@
       <div class="mp-card">
         <h3>Kampanjepriser: avklart 07.12</h3>
         <p>«Veil. pris» i stedet for «Før», og ingen prosent.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Produktkort med fra-pris</h3>
+        <p>Vi foreslår «Veil. pris fra kr 1,08 (50 % rabatt)» under «Fra kr 0,54», så begge linjene leses som fra-priser. Er det greit, eller vil dere bare ha rabatten på kort med fra-pris?</p>
       </div>
     </div>
   </section>

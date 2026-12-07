@@ -79,3 +79,35 @@
 
 /* Grid- og flex-barn krymper ikke under innholdet sitt uten dette, og da dytter den brede tabellen siden ut på mobil */
 .ap-pair > *, .mp-proposal__head > div { min-width: 0; }
+
+/* Produktkortene på kategori- og søkesidene (07.12): rutenett som i nettbutikken */
+.vp-plp { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }
+.vp-plp__item { display: flex; flex-direction: column; gap: var(--s-2); }
+.vp-plp__item .product-card { flex: 1; }
+.vp-plp__badges { justify-content: flex-end; }
+.vp-plp__buy { margin-top: auto; display: flex; flex-direction: column; gap: var(--s-1); padding-top: var(--s-2); position: relative; z-index: 2; }
+.vp-plp__buy .product-card__actions { margin-top: var(--s-2); }
+.vp-plp__login { margin: 0; font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+.vp-plp__login a { color: var(--color-text-link); text-decoration: underline; }
+
+/* Linja under prisen: har alltid plass, så prisene i en rad står på samme høyde */
+.vp-plp__type {
+  min-height: calc(var(--fs-caption) * 1.4);
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.vp-plp__type > span { white-space: nowrap; }
+
+/* Listevisning */
+.vp-plp-list { display: flex; flex-direction: column; gap: var(--s-3); }
+.vp-plp-list .product-card__main { display: flex; flex-direction: column; gap: var(--s-1); }
+.vp-plp-list .product-card__sku .badge { margin-left: var(--s-2); font-family: var(--ff-sans); }
+.vp-plp-list__buy { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); position: relative; z-index: 2; text-align: right; }
+.vp-plp-list__buy .btn { margin-top: var(--s-2); }
+@media (max-width: 640px) {
+  .vp-plp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .vp-plp-list .product-card--list { flex-wrap: wrap; }
+  .vp-plp-list__buy { width: 100%; align-items: flex-start; text-align: left; }
+}

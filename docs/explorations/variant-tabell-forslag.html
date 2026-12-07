@@ -15,7 +15,7 @@
 <body>
 
 <div class="mp-banner">
-  <span><strong>Utforskning</strong> · Variant-tabellen: filter, fast overskrift og spesifikasjoner · 07.12.2026</span>
+  <span><strong>Utforskning</strong> · Variant-tabellen: filter, fast overskrift, spesifikasjoner og filteret fra kategorisiden · 07.12.2026</span>
   <span>Fra akseptansetesten</span>
 </div>
 
@@ -60,6 +60,7 @@
       <label class="switch"><input type="checkbox" id="opt-a" checked><span class="switch__track"></span><span>A: knapper over tabellen</span></label>
       <label class="switch"><input type="checkbox" id="opt-b"><span class="switch__track"></span><span>B: vis 10 rader først</span></label>
       <label class="switch"><input type="checkbox" id="opt-c"><span class="switch__track"></span><span>C: nøkkeldata øverst</span></label>
+      <button class="btn btn--outline btn--xs" type="button" id="from-plp">Kom fra kategorisiden med M8 og «Kun på lager»</button>
     </div>
 
     <div class="vt-page">
@@ -86,6 +87,11 @@
             <a class="btn btn--ghost btn--xs" href="#vt-specs">Dokumenter ↓</a>
           </div>
         </div>
+
+        <p class="vt-from" id="from" hidden>
+          <span>Filteret fra kategorisiden er brukt: <b>Gjenge M8 · Kun på lager</b></span>
+          <button class="filter-chips__clear-all" type="button" data-reset>Vis alle varianter</button>
+        </p>
 
         <div class="vt-filters" role="search" aria-label="Filtrer varianter">
           <input class="input vt-filters__search" type="search" id="f-text" placeholder="Søk i varianter eller art.nr" aria-label="Søk i varianter eller art.nr">
@@ -145,10 +151,67 @@
     </div>
   </section>
 
+  <!-- ── Filteret fra kategorisiden ───────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="plp-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">2</div>
+      <div>
+        <h2 id="plp-h">Filteret følger med fra kategorisiden <span class="mp-badge mp-badge--new">Anbefalt</span></h2>
+        <p>Har kunden filtrert på kategorisiden eller i søket, åpner produktsiden med det samme filteret i variant-tabellen. Velger kunden M8 og «Kun på lager» blant sekskantskruene, ser kunden bare M8-variantene på lager når produktet åpnes, ikke alle 58. Prøv knappen «Kom fra kategorisiden» over demoen.</p>
+      </div>
+    </div>
+
+    <div class="vt-flow" aria-label="Slik virker det">
+      <div class="vt-flow__step">
+        <span class="vt-flow__n">1</span>
+        <b>Kategorisiden</b>
+        <p>Kunden filtrerer på Gjenge M8 og «Kun på lager».</p>
+        <div class="vt-flow__chips"><span class="chip">Gjenge: M8 ×</span><span class="chip">Kun på lager ×</span></div>
+      </div>
+      <div class="vt-flow__arrow" aria-hidden="true">→</div>
+      <div class="vt-flow__step">
+        <span class="vt-flow__n">2</span>
+        <b>Produktkortet</b>
+        <p>Kortet viser hvor mange varianter som passer, og fra-prisen for dem.</p>
+        <div class="vt-flow__card">
+          <span class="product-card__variants">11 av 58 varianter passer</span>
+          <span class="vt-flow__title">Sekskantskrue DIN 933 8.8</span>
+          <span class="product-card__price"><span class="product-card__price-from">Fra</span>kr 1,76<span class="product-card__price-suffix">eks. mva</span></span>
+        </div>
+      </div>
+      <div class="vt-flow__arrow" aria-hidden="true">→</div>
+      <div class="vt-flow__step">
+        <span class="vt-flow__n">3</span>
+        <b>Produktsiden</b>
+        <p>Tabellen viser de samme variantene, med en linje om at filteret er brukt og «Vis alle varianter».</p>
+        <div class="vt-flow__note">Filteret fra kategorisiden er brukt: <b>Gjenge M8 · Kun på lager</b></div>
+      </div>
+    </div>
+
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Hva som følger med</h3>
+        <p>Filtrene som også finnes i tabellen, som gjenge, lengde og «Kun på lager». Filtre som ikke er kolonner der, for eksempel produsent, gjelder bare på kategorisiden.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Én variant passer</h3>
+        <p>Passer filteret bare én variant, er den raden markert i tabellen. På produkter med valgknapper (farger, størrelser) er den varianten valgt.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Tilbake og deling</h3>
+        <p>Filteret står i adressen til produktsiden. «Tilbake» går til kategorisiden med filteret, som i dag, og en lenke som deles viser det samme filteret.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Uten filter</h3>
+        <p>Kommer kunden fra en lenke, forsiden eller en ordre, er tabellen ufiltrert, som i dag.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Spesifikasjonene ─────────────────────────────────────────────── -->
   <section class="mp-proposal" aria-labelledby="spec-h">
     <div class="mp-proposal__head">
-      <div class="mp-letter">2</div>
+      <div class="mp-letter">3</div>
       <div>
         <h2 id="spec-h">Spesifikasjonene: fire alternativer</h2>
         <p>Alternativene kan kombineres. Vi anbefaler A sammen med filteret, og B i tillegg hvis dere synes tabellen fortsatt blir for lang. A, B og C kan prøves i demoen over.</p>
@@ -209,6 +272,10 @@
       <div class="mp-card">
         <h3>Når vises filteret</h3>
         <p>Vi foreslår fra 11 varianter og oppover. Under det er tabellen kort nok uten.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Filteret fra kategorisiden</h3>
+        <p>Skal filteret følge med til produktsiden? Vi anbefaler ja. Skal kortet også vise «11 av 58 varianter passer» og fra-prisen for dem? Det siste må vi sjekke med utvikler først.</p>
       </div>
     </div>
   </section>
@@ -289,6 +356,7 @@
     state.threads.clear();
     $('f-text').value = ''; $('f-length').value = ''; $('f-stock').checked = false;
     document.querySelectorAll('[data-thread]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    $('from').hidden = true;
     render();
   }
 
@@ -304,12 +372,23 @@
     render();
   });
   $('reset').addEventListener('click', reset);
-  document.querySelector('[data-reset]').addEventListener('click', reset);
+  document.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', reset));
   $('more-btn').addEventListener('click', () => { state.all = true; render(); });
 
   $('opt-a').addEventListener('change', (e) => { $('jump').hidden = !e.target.checked; });
   $('opt-b').addEventListener('change', () => { state.all = false; render(); });
   $('opt-c').addEventListener('change', (e) => { $('keys').hidden = !e.target.checked; });
+
+  // Fra kategorisiden: filteret derfra er brukt når siden åpnes
+  $('from-plp').addEventListener('click', () => {
+    reset();
+    state.threads.add('M8'); state.stock = true;
+    document.querySelector('[data-thread="M8"]').setAttribute('aria-pressed', 'true');
+    $('f-stock').checked = true;
+    $('from').hidden = false;
+    render();
+    $('vt-table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   render();
 </script>
