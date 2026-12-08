@@ -1,0 +1,79 @@
+/*
+ * Klær: farge som valgknapper og størrelser i tabell - forslag, 08.12.2026 (punkt 20 på lista fra 02.12).
+ * Kun for denne utforskningen. Bygger på tokens fra src/styles/index.css, mp-klassene i meny-forslag.css,
+ * ap-klassene i avtalepris-forslag.css og vt-klassene i variant-tabell-forslag.css (tabellen, fast overskrift og listen).
+ * Prefiks kf- (klær, farge).
+ */
+
+/* Fargene: valgknapper med en rund fargeprøve foran navnet */
+.kf-colours { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-4); }
+.kf-colours .variant-selector__option { gap: var(--s-2); min-width: 0; padding: 0 var(--s-3) 0 var(--s-2); }
+.kf-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+/* Fargen er utsolgt i alle størrelser: grå tekst, men kan fortsatt velges (bestillingsvare) */
+.kf-colours .variant-selector__option.is-out { color: var(--color-text-tertiary); border-style: dashed; }
+.kf-colours__hint { font-size: var(--fs-caption); color: var(--color-text-secondary); margin: 0; }
+
+/* Bildet bytter til valgt farge */
+.kf-img {
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Prisen under tittelen */
+.kf-price { margin: var(--s-3) 0 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.kf-price small { font-size: var(--fs-caption); font-weight: var(--fw-regular); color: var(--color-text-secondary); margin-left: var(--s-1); }
+
+/* Alternativ B: linja nederst med alt som er valgt */
+.kf-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--color-bg-surface);
+  border: var(--bw-1) solid var(--color-border-default);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-body-sm);
+}
+.kf-bar b { font-size: var(--fs-body); }
+
+/* Kortet med deler til estimatet */
+.kf-parts { margin: 0; padding-left: var(--s-5); font-size: var(--fs-body-sm); display: flex; flex-direction: column; gap: var(--s-1); }
+.kf-parts .kf-reuse { color: var(--color-text-secondary); }
+.kf-tag {
+  display: inline-block;
+  margin-left: var(--s-1);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-caption);
+  background: var(--color-bg-surface-alt);
+  color: var(--color-text-secondary);
+}
+.kf-tag--new { background: #FFF1E6; color: #A44A00; }
+
+/* «Vis varianter som» i Dynamicweb: liten skisse av valget */
+.kf-field { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-3); font-size: var(--fs-body-sm); }
+.kf-field select { max-width: 280px; }
+
+@media (max-width: 640px) {
+  .kf-bar { position: static; }
+}

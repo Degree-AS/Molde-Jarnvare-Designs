@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klær: farge som valgknapper og størrelser i tabell - forslag - Molde Jarnvare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../src/styles/index.css">
+  <link rel="stylesheet" href="meny-forslag.css?v=20261208-1">
+  <link rel="stylesheet" href="avtalepris-forslag.css?v=20261208-1">
+  <link rel="stylesheet" href="variant-tabell-forslag.css?v=20261208-1">
+  <link rel="stylesheet" href="klaer-forslag.css?v=20261208-1">
+</head>
+<body>
+
+<div class="mp-banner">
+  <span><strong>Utforskning</strong> · Klær: farge som valgknapper og størrelser i tabell · 08.12.2026</span>
+  <span>Punkt 20 fra møtet 02.12</span>
+</div>
+
+<main class="mp-wrap">
+
+  <header class="mp-hero">
+    <p class="mp-eyebrow">Produktside for klær</p>
+    <h1>Hvordan velger kunden farge og flere størrelser på én gang?</h1>
+    <p>Arbeidsklær kjøpes ofte til flere ansatte: samme jakke i samme farge, men i S, M, L og XL. Forslaget er at fargen velges med valgknapper, og at størrelsene for den fargen står i variant-tabellen under, med antall per størrelse. Tabellen er den samme som i <a href="variant-tabell-forslag.html">forslaget til variant-tabellen</a> (fast overskrift og filter i kolonnene), så det meste er allerede med i det estimatet. Demoen under virker: bytt farge og legg inn antall.</p>
+  </header>
+
+  <section aria-labelledby="funn-h">
+    <h2 class="mp-h2" id="funn-h">Utgangspunkt</h2>
+    <div class="mp-cards">
+      <div class="mp-card mp-card--problem">
+        <h3>Bare valgknapper</h3>
+        <p>Med «Vis varianter som valgknapper» velger kunden én farge og én størrelse om gangen, og legger i kurven én gang per størrelse. Fire størrelser blir fire runder.</p>
+      </div>
+      <div class="mp-card mp-card--problem">
+        <h3>Bare tabell</h3>
+        <p>Uten valgknapper står alle kombinasjonene i én tabell: 4 farger × 7 størrelser er 28 rader der fargene ligger om hverandre. Bildet viser ikke fargen kunden ser på.</p>
+      </div>
+      <div class="mp-card mp-card--problem">
+        <h3>Ett av to i dag</h3>
+        <p>Produktsiden viser enten valgknapper eller tabell, aldri begge. Klær trenger begge: farge er et valg, størrelse er en liste kunden bestiller fra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Demo ──────────────────────────────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="demo-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">1</div>
+      <div>
+        <h2 id="demo-h">Farge som valgknapper, størrelser i tabellen <span class="mp-badge mp-badge--new">Nytt 08.12</span></h2>
+        <p>Øverst velger kunden farge. Bildet bytter til den fargen, og tabellen under viser bare størrelsene i den fargen, fra minst til størst. Hver størrelse har lagerstatus, pris og antall, akkurat som i variant-tabellen for festemidler.</p>
+      </div>
+    </div>
+
+    <div class="vt-try" role="group" aria-label="Prøv demoen">
+      <b>Prøv:</b>
+      <span>Bytt farge, legg inn antall i flere størrelser, og prøv «Lagerstatus» i tabellen.</span>
+      <label class="switch"><input type="checkbox" id="opt-b"><span class="switch__track"></span><span>B: én knapp for alle størrelser</span></label>
+    </div>
+
+    <div class="vt-page">
+      <div class="vt-top">
+        <div class="kf-img" id="img" aria-live="polite"></div>
+        <div>
+          <h3>Softshelljakke herre, vind- og vannavvisende</h3>
+          <p>Arbeidsjakke med høy krage, to brystlommer og refleks på armene. Fleece på innsiden.</p>
+          <p class="kf-price" id="price"></p>
+          <div class="kf-colours variant-selector">
+            <div class="variant-selector__label">
+              <span>Farge</span>
+              <span class="variant-selector__label-value" id="colour-name"></span>
+            </div>
+            <div class="variant-selector__options" id="colours" role="group" aria-label="Velg farge"></div>
+            <p class="kf-colours__hint" id="colour-hint"></p>
+          </div>
+        </div>
+      </div>
+
+      <section id="vt-table" aria-labelledby="vt-title">
+        <div class="vt-head">
+          <h4 id="vt-title">Velg størrelse og antall</h4>
+          <span class="vt-count" id="count" aria-live="polite"></span>
+        </div>
+
+        <div class="vt-active" id="active" hidden>
+          <span class="filter-chips__label">Filtrert</span>
+          <span class="filter-chips"><button type="button" class="chip chip--removable" data-unstock>Kun på lager <span aria-hidden="true">×</span><span class="sr-only">Fjern</span></button></span>
+          <button class="filter-chips__clear-all" type="button" data-unstock>Nullstill</button>
+        </div>
+
+        <div class="vt-wrap">
+          <table class="variant-selector__matrix">
+            <thead><tr id="head"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="vt-empty" id="empty" hidden>Ingen størrelser på lager i denne fargen. <button class="filter-chips__clear-all" type="button" data-unstock>Vis alle størrelser</button></p>
+        </div>
+
+        <div class="kf-bar" id="bar" hidden>
+          <span id="bar-text"></span>
+          <button class="btn btn--primary" type="button" id="bar-add">Legg i handlekurv</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ap-scorecard">
+      <div class="mp-card"><b>Fargene</b><p>Én valgknapp per farge, med en fargeprøve foran navnet. Fargen som er valgt står også ved «Farge». Er en farge utsolgt i alle størrelser, har knappen stiplet kant, men kan fortsatt velges, fordi varene kan bestilles.</p></div>
+      <div class="mp-card"><b>Bildet</b><p>Bildet bytter til den valgte fargen. Har fargen ikke eget bilde, står produktbildet, som i dag.</p></div>
+      <div class="mp-card"><b>Tabellen</b><p>Samme tabell som for festemidler: størrelse, art.nr, lagerstatus, pris, antall og handlekurv per rad. Størrelsene står fra minst til størst (XS til 3XL, C44 til C62). Overskriften står fast, og «Lagerstatus» har «Kun på lager», som i forslaget til variant-tabellen.</p></div>
+      <div class="mp-card"><b>Pris</b><p>Prisen over fargene er «Fra»-prisen for den valgte fargen. Er en størrelse dyrere, som 2XL og 3XL her, står det i tabellen. Avtalepris får «A» foran, som ellers.</p></div>
+    </div>
+  </section>
+
+  <!-- ── Handlekurven ─────────────────────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="kurv-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">2</div>
+      <div>
+        <h2 id="kurv-h">Flere størrelser i kurven: to alternativer</h2>
+        <p>Den som kjøper til fem ansatte, legger inn fem størrelser. Spørsmålet er om det skal være én knapp per rad, som i variant-tabellen i dag, eller én knapp for alt. Bryteren «B» over demoen viser alternativ B.</p>
+      </div>
+    </div>
+    <div class="mp-cards">
+      <div class="mp-card vt-card--pick">
+        <h3>A: handlekurv per rad <span class="mp-badge mp-badge--new">Anbefalt</span></h3>
+        <p>Som variant-tabellen for festemidler: antall og handlekurv på hver rad. Kunden kjenner det igjen, og det er ingen ny logikk. Fem størrelser er fem klikk, men på samme side og uten å bytte valg.</p>
+      </div>
+      <div class="mp-card">
+        <h3>B: én knapp for alle størrelser</h3>
+        <p>Antall står på 0 i alle rader. Når kunden legger inn antall, viser en linje nederst «3 størrelser, 7 plagg, kr …» og én «Legg i handlekurv». Raskere for store bestillinger, men tabellen oppfører seg da annerledes enn for festemidler. Det er også mer å bygge og teste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Når vises den ────────────────────────────────────────────────── -->
+  <section class="mp-proposal" aria-labelledby="naar-h">
+    <div class="mp-proposal__head">
+      <div class="mp-letter">3</div>
+      <div>
+        <h2 id="naar-h">Hvilke produkter får denne visningen?</h2>
+        <p>BC har ikke noe eget felt for farge eller størrelse. Fargen må derfor komme fra variantfeltene i datamodellen i PIM (de samme feltene som bestemmer valgknappene i dag). Det er to måter å styre visningen på.</p>
+      </div>
+    </div>
+    <div class="mp-cards">
+      <div class="mp-card vt-card--pick">
+        <h3>A: et valg på produktet <span class="mp-badge mp-badge--new">Anbefalt</span></h3>
+        <p>Dagens avkrysning «Vis varianter som valgknapper» blir et valg med tre verdier. Molde Jarnvare bestemmer per produkt, og ingenting endrer seg for produkter som ikke er satt opp.</p>
+        <div class="kf-field" aria-hidden="true">
+          <span>Vis varianter som</span>
+          <select class="input" disabled><option>Tabell (standard)</option><option>Valgknapper</option><option selected>Farge som valgknapper, størrelser i tabell</option></select>
+        </div>
+      </div>
+      <div class="mp-card">
+        <h3>B: automatisk når produktet har farge</h3>
+        <p>Har variantene både farge og størrelse i datamodellen, vises fargen som valgknapper og størrelsene i tabell, uten at noe må krysses av. Mindre arbeid for Molde Jarnvare, men det krever at farge og størrelse er fylt ut riktig på alle variantene, og at ingen andre produkter tilfeldigvis har et felt som heter farge.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mobil ────────────────────────────────────────────────────────── -->
+  <section aria-labelledby="mob-h">
+    <h2 class="mp-h2" id="mob-h">På mobil</h2>
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Fargene</h3>
+        <p>Valgknappene brytes over flere linjer, som i dag. Med mange farger kan navnet tas bort og bare fargeprøven stå, med navnet ved «Farge».</p>
+      </div>
+      <div class="mp-card">
+        <h3>Størrelsene</h3>
+        <p>Tabellen blir en liste med én størrelse per rad: størrelse og lagerstatus til venstre, pris, antall og handlekurv til høyre. Den finnes allerede i designsystemet (tabellen «stacked»), så den gjenbrukes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Til estimat ──────────────────────────────────────────────────── -->
+  <section aria-labelledby="est-h">
+    <h2 class="mp-h2" id="est-h">Til estimatet: hva er nytt, og hva er med fra før</h2>
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Med i variant-tabellen (estimert 07.12, 7,5 t)</h3>
+        <ul class="kf-parts">
+          <li class="kf-reuse">Tabellen med antall og handlekurv per rad <span class="kf-tag">finnes i dag</span></li>
+          <li class="kf-reuse">Størrelser fra minst til størst <span class="kf-tag">finnes i dag</span></li>
+          <li class="kf-reuse">Valgknapper og variantfeltene fra datamodellen <span class="kf-tag">finnes i dag</span></li>
+          <li class="kf-reuse">Fast overskrift og «Kun på lager» i kolonnen <span class="kf-tag">7,5 t-estimatet</span></li>
+          <li class="kf-reuse">Filteret følger med fra kategorisiden <span class="kf-tag">7,5 t-estimatet</span></li>
+        </ul>
+      </div>
+      <div class="mp-card">
+        <h3>Nytt for klær</h3>
+        <ul class="kf-parts">
+          <li>Valgknapper for farge over tabellen, med fargeprøve <span class="kf-tag kf-tag--new">nytt</span></li>
+          <li>Tabellen viser bare størrelsene i valgt farge <span class="kf-tag kf-tag--new">nytt</span></li>
+          <li>Bildet bytter med fargen <span class="kf-tag kf-tag--new">nytt</span></li>
+          <li>Valget «Vis varianter som» i Dynamicweb, med tre verdier (alternativ A i punkt 3) <span class="kf-tag kf-tag--new">nytt</span></li>
+          <li>Farge fra kategorisiden velger fargeknappen <span class="kf-tag kf-tag--new">nytt</span></li>
+          <li>Valgfritt: én knapp for alle størrelser (alternativ B i punkt 2) <span class="kf-tag kf-tag--new">nytt, eget tall</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Avklaringer ──────────────────────────────────────────────────── -->
+  <section aria-labelledby="q-h">
+    <h2 class="mp-h2" id="q-h">Å avklare med Molde Jarnvare</h2>
+    <div class="mp-cards">
+      <div class="mp-card">
+        <h3>Endringsmelding</h3>
+        <p>Dette er nytt arbeid og blir en endringsmelding med eget estimat, som avtalt 02.12.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Farge og bilder i PIM</h3>
+        <p>Har klærne farge og størrelse som egne felter på variantene, og bilder per farge? Statusen fra Martin 07.12 sier at størrelse, GTIN og bilder mangler på bølge 1 og 2.</p>
+      </div>
+      <div class="mp-card">
+        <h3>Én knapp eller per rad</h3>
+        <p>Holder handlekurv per rad (A), eller kjøper kundene så mange størrelser samtidig at én knapp (B) er verdt det?</p>
+      </div>
+      <div class="mp-card">
+        <h3>Ikke med nå</h3>
+        <p>Fargeprøver på produktkortene på kategorisiden, og en størrelsesguide. Kan tas senere.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Demo-data: softshelljakke i fire farger. Varsel gul finnes ikke i XS og 3XL.
+  const sizes = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
+  const colours = [
+    { name: 'Svart', hex: '#1d1d1b', no: '01', sizes },
+    { name: 'Marine', hex: '#1f2a44', no: '02', sizes },
+    { name: 'Grå melert', hex: '#8a8d91', no: '03', sizes },
+    { name: 'Varsel gul', hex: '#d9c800', no: '04', sizes: ['S', 'M', 'L', 'XL', '2XL'], out: true },
+  ];
+  const base = 689;
+  const priceOf = (s) => (s === '2XL' || s === '3XL' ? base + 60 : base);
+  const kr = (n) => 'kr ' + n.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stockOf = (ci, si, colour) => (colour.out ? 0 : ((ci * 7 + si) * 37) % 11 === 0 ? 0 : ((ci * 7 + si) * 53) % 140 + 3);
+
+  const $ = (id) => document.getElementById(id);
+  const cart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h2.5l3 12h11l2.5-8H7"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>';
+  const chevron = '<svg class="vt-th__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
+
+  const state = { colour: 1, stock: false, open: false, b: false, qty: {} };
+
+  const rowsFor = (ci) => {
+    const c = colours[ci];
+    return c.sizes.map((s) => {
+      const si = sizes.indexOf(s);
+      return { size: s, sku: `7745${c.no}${String(si + 1).padStart(2, '0')}`, stock: stockOf(ci, si, c), price: priceOf(s) };
+    });
+  };
+
+  function renderColours() {
+    const c = colours[state.colour];
+    $('colours').innerHTML = colours.map((x, i) => `
+      <button type="button" class="variant-selector__option${x.out ? ' is-out' : ''}" data-colour="${i}" aria-pressed="${i === state.colour}">
+        <span class="kf-swatch" style="background:${x.hex}" aria-hidden="true"></span>${x.name}
+      </button>`).join('');
+    $('colour-name').textContent = c.name;
+    const inStock = rowsFor(state.colour).filter((r) => r.stock > 0).length;
+    $('colour-hint').textContent = c.out
+      ? `Ikke på lager i noen størrelse. Kan bestilles.`
+      : `${inStock} av ${c.sizes.length} størrelser på lager i ${c.name.toLowerCase()}.`;
+    $('img').style.background = c.hex;
+    $('img').textContent = `Bilde: ${c.name}`;
+    const from = Math.min(...rowsFor(state.colour).map((r) => r.price));
+    $('price').innerHTML = `<span class="product-card__price-from">Fra</span> ${kr(from)}<small>eks. mva</small>`;
+  }
+
+  function headCell() {
+    const stockTh = `<th scope="col" class="vt-th${state.stock ? ' is-active' : ''}">
+      <button type="button" class="vt-th__btn" data-stockcol aria-haspopup="dialog" aria-expanded="${state.open}" aria-controls="dd-stock">
+        Lagerstatus${state.stock ? '<span class="vt-th__count" aria-label="1 valgt">1</span>' : ''}${chevron}
+      </button>
+      ${state.open ? `<div class="vt-dd" id="dd-stock" role="dialog" aria-label="Filtrer på lagerstatus">
+        <div class="vt-dd__title">Filtrer</div>
+        <div class="vt-dd__list"><label class="checkbox vt-dd__opt"><input type="checkbox" data-stock ${state.stock ? 'checked' : ''}><span class="checkbox__visual"></span><span>Kun på lager</span><span class="vt-dd__n">${rowsFor(state.colour).filter((r) => r.stock > 0).length}</span></label></div>
+        <div class="vt-dd__foot"><button type="button" class="filter-chips__clear-all" data-unstock>Nullstill</button><button type="button" class="btn btn--primary btn--xs" data-close>Ferdig</button></div>
+      </div>` : ''}
+    </th>`;
+    return `<th scope="col">Størrelse</th><th scope="col">Art.nr</th>${stockTh}<th scope="col" class="is-numeric">Pris/stk eks. mva</th><th scope="col" class="is-numeric">Antall</th>${state.b ? '' : '<th scope="col"><span class="sr-only">Legg til</span></th>'}`;
+  }
+
+  function render() {
+    renderColours();
+    $('head').innerHTML = headCell();
+    const all = rowsFor(state.colour);
+    const hits = all.filter((r) => !state.stock || r.stock > 0);
+    const c = colours[state.colour];
+    $('rows').innerHTML = hits.map((r) => {
+      const key = `${state.colour}-${r.size}`;
+      const q = state.b ? (state.qty[key] || 0) : 1;
+      return `<tr>
+        <th scope="row">${r.size}</th>
+        <td><span class="variant-selector__matrix-sku">${r.sku}</span></td>
+        <td><span class="stock-indicator stock-indicator--${r.stock ? 'in' : 'out'}">${r.stock ? (r.stock > 100 ? '100+' : r.stock) + ' på lager' : 'Ikke på lager'}</span></td>
+        <td class="is-numeric variant-selector__matrix-price">${kr(r.price)}</td>
+        <td class="is-numeric"><div class="variant-selector__matrix-qty"><div class="qty-stepper qty-stepper--compact">
+          <button class="qty-stepper__btn" type="button" data-step="-1" data-key="${key}" aria-label="Reduser antall ${c.name} ${r.size}">−</button>
+          <input class="qty-stepper__input" type="number" value="${q}" min="0" data-key="${key}" aria-label="Antall ${c.name} ${r.size}">
+          <button class="qty-stepper__btn" type="button" data-step="1" data-key="${key}" aria-label="Øk antall ${c.name} ${r.size}">+</button></div></div></td>
+        ${state.b ? '' : `<td><button class="variant-selector__matrix-add" type="button" aria-label="Legg ${c.name} ${r.size} i kurv">${cart}</button></td>`}
+      </tr>`;
+    }).join('');
+    $('empty').hidden = hits.length > 0;
+    $('active').hidden = !state.stock;
+    $('count').innerHTML = state.stock ? `Viser <b>${hits.length}</b> av ${all.length} størrelser` : `${all.length} størrelser i ${c.name.toLowerCase()}`;
+    renderBar();
+  }
+
+  // Alternativ B: linja nederst teller alt som er lagt inn, på tvers av farger
+  function renderBar() {
+    $('bar').hidden = !state.b;
+    if (!state.b) return;
+    const picked = Object.entries(state.qty).filter(([, q]) => q > 0);
+    const pieces = picked.reduce((n, [, q]) => n + q, 0);
+    const sum = picked.reduce((n, [k, q]) => n + q * priceOf(k.split('-')[1]), 0);
+    $('bar-text').innerHTML = pieces
+      ? `<b>${pieces} plagg</b> i ${picked.length} ${picked.length === 1 ? 'størrelse' : 'størrelser'} · ${kr(sum)} eks. mva`
+      : 'Legg inn antall i de størrelsene du vil ha.';
+    $('bar-add').disabled = !pieces;
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const col = t.closest('[data-colour]');
+    if (col) { state.colour = Number(col.dataset.colour); state.open = false; render(); document.querySelector(`[data-colour="${state.colour}"]`)?.focus(); return; }
+    if (t.closest('[data-stockcol]')) { state.open = !state.open; render(); document.querySelector(state.open ? '.vt-dd input' : '[data-stockcol]')?.focus(); return; }
+    if (t.closest('[data-close]')) { state.open = false; render(); document.querySelector('[data-stockcol]')?.focus(); return; }
+    if (t.closest('[data-unstock]')) { state.stock = false; state.open = false; render(); return; }
+    const step = t.closest('[data-step]');
+    if (step) {
+      const k = step.dataset.key;
+      const input = document.querySelector(`input[data-key="${k}"]`);
+      const v = Math.max(0, Number(input.value) + Number(step.dataset.step));
+      input.value = v;
+      if (state.b) { state.qty[k] = v; renderBar(); }
+      return;
+    }
+    if (state.open && !t.closest('.vt-dd')) { state.open = false; render(); }
+  });
+
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.matches('[data-stock]')) { state.stock = t.checked; render(); document.querySelector('[data-stock]')?.focus(); return; }
+    if (t.matches('input[data-key]') && state.b) { state.qty[t.dataset.key] = Math.max(0, Number(t.value) || 0); renderBar(); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.open) { state.open = false; render(); document.querySelector('[data-stockcol]')?.focus(); }
+  });
+
+  $('opt-b').addEventListener('change', (e) => { state.b = e.target.checked; state.qty = {}; render(); });
+  $('bar-add').addEventListener('click', () => { state.qty = {}; render(); });
+
+  render();
+</script>
+</body>
+</html>
